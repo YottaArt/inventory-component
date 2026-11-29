@@ -36,14 +36,7 @@ bool UInventoryComponent::AddItem(FName ItemId, int32 ObjectSize)
 		return false;
 	}
 
-	int32 UsedSlots = 0;
-	
-	for (int i = 0; i < InventorySlots.Num(); i++) {
-		UsedSlots += InventorySlots[i].ObjectSize;
-	}
-
-	UsedSlots += ObjectSize;
-	if (UsedSlots > MaxSlots) {
+	if (GetUsedSlots() > MaxSlots) {
 		return false;
 	}
 	
@@ -53,4 +46,32 @@ bool UInventoryComponent::AddItem(FName ItemId, int32 ObjectSize)
 
 	InventorySlots.Add(NewSlot);
 	return true;
+}
+
+bool UInventoryComponent::RemoveItem(int32 ItemIndex) {
+
+	bool IsValid = InventorySlots.IsValidIndex(ItemIndex);
+	if (IsValid != true) {
+		return false;
+	}
+
+	InventorySlots.RemoveAt(ItemIndex);
+	return true;
+}
+
+int32 UInventoryComponent::GetUsedSlots() const {
+
+	int UsedSlots = 0;
+	for (int i = 0; i < InventorySlots.Num(); i++) {
+		UsedSlots += InventorySlots[i].ObjectSize;
+	}
+
+	return UsedSlots;
+}
+
+int32 UInventoryComponent::GetRemainingSlots() const {
+
+	int RemainingSlots = MaxSlots - GetUsedSlots();
+
+	return RemainingSlots;
 }

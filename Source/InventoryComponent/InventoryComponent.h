@@ -34,6 +34,15 @@ public:
 	UFUNCTION(BlueprintCallable)
 	bool AddItem(FName ItemId, int32 ObjectSize);
 
+public: UFUNCTION(BlueprintCallable)
+	  bool RemoveItem(int32 ItemIndex);
+
+public: UFUNCTION(blueprintPure)
+	  int32 GetUsedSlots() const;
+
+public: UFUNCTION(BlueprintPure)
+	  int32 GetRemainingSlots() const;
+
 public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	TArray<FInventorySlot> InventorySlots;
