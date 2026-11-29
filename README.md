@@ -16,16 +16,28 @@ The component is designed to manage inventory slots, track item sizes and enforc
 - **Capacity limit:** Supports a configurable maximum inventory capacity, set to 10 by default.
 - **AddItem function:** Allows items to be added while checking inventory capacity.
 
-### AddItem – Current Implementation
+### Current Implementations
 
 The `AddItem` function currently:
 
 1. Checks that the item ID is valid.
 2. Checks that the item size is positive.
 3. Rejects items larger than the total inventory capacity.
-4. Calculates the space currently occupied by existing items.
-5. Rejects an item if adding it would exceed the capacity.
-6. Adds the item to the inventory if all checks pass.
+4. Rejects an item if adding it would exceed the capacity.
+5. Adds the item to the inventory if all checks pass.
+
+The `RemoveItem` function currently:
+
+1. Checks whether the specified item ID exists in the inventory.
+2. Searches the inventory for an item matching the provided ID.
+3. Removes the item if it is found.
+4. Returns the appropriate result depending on whether the item was successfully removed.
+
+The `Inventory capacity calculation` functions currently:
+
+1. GetUsedSlots() calculates the total number of slots occupied by all items in the inventory.
+2. GetRemainingSlots() calculates the available space by subtracting the used slots from the maximum inventory capacity.
+3. These functions allow inventory capacity to be checked and retrieved whenever needed, without duplicating the calculation logic.
 
 Items are currently stored as separate entries. Item stacking has not been implemented.
 
@@ -47,7 +59,6 @@ Items are currently stored as separate entries. Item stacking has not been imple
 
 ## Planned Features
 
-- Remove items from inventory.
 - Improve item management and validation.
 - Introduce item definitions and data assets.
 - Implement item pickups.
