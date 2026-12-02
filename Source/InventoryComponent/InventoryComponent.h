@@ -43,6 +43,15 @@ public: UFUNCTION(blueprintPure)
 public: UFUNCTION(BlueprintPure)
 	  int32 GetRemainingSlots() const;
 
+public: UFUNCTION(BlueprintPure)
+	  FInventorySlot GetItem(int32 ItemIndex) const;
+
+public: UFUNCTION(BlueprintPure)
+	  TArray<FInventorySlot> GetInventoryContents() const;
+
+public: UFUNCTION(BlueprintPure)
+	  bool HasItem(FName ItemId) const;
+
 public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	TArray<FInventorySlot> InventorySlots;

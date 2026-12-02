@@ -75,3 +75,33 @@ int32 UInventoryComponent::GetRemainingSlots() const {
 
 	return RemainingSlots;
 }
+
+FInventorySlot UInventoryComponent::GetItem(int32 ItemIndex) const {
+
+	bool IsValid = InventorySlots.IsValidIndex(ItemIndex);
+	if (IsValid != true) {
+		return FInventorySlot();
+	} 
+	
+	return InventorySlots[ItemIndex];
+}
+
+TArray<FInventorySlot> UInventoryComponent::GetInventoryContents() const {
+
+	return InventorySlots;
+}
+
+bool UInventoryComponent::HasItem(FName ItemId) const {
+
+	if (ItemId.IsNone()) {
+		return false;
+	}
+
+	for (int i = 0; i < InventorySlots.Num(); i++) {
+		if (ItemId == InventorySlots[i].ItemId) {
+			return true;
+		}
+	}
+
+	return false;
+}
