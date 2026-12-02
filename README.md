@@ -39,7 +39,24 @@ The `Inventory capacity calculation` functions currently:
 2. GetRemainingSlots() calculates the available space by subtracting the used slots from the maximum inventory capacity.
 3. These functions allow inventory capacity to be checked and retrieved whenever needed, without duplicating the calculation logic.
 
-Items are currently stored as separate entries. Item stacking has not been implemented.
+The `Get Item` functions currently:
+
+1. Checks whether the requested inventory index is valid.
+2. Returns the item at that index if valid.
+3. Returns a default FInventorySlot if the index is invalid.
+
+The `GetInventoryContents` function currently:
+
+1. Returns the complete inventory array (InventorySlots) by value.
+2. Provides access to the inventory contents without modifying the original array.
+
+The `HasItem` function currently:
+
+1. Checks whether the provided item ID is valid.
+2. Searches the inventory for an item with a matching ID.
+3. Returns true if the item is found, otherwise returns false.
+
+Items are stored as separate entries.
 
 ## Technical Details
 
@@ -59,7 +76,6 @@ Items are currently stored as separate entries. Item stacking has not been imple
 
 ## Planned Features
 
-- Improve item management and validation.
 - Introduce item definitions and data assets.
 - Implement item pickups.
 - Add inventory UI.
