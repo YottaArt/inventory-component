@@ -2,6 +2,7 @@
 
 
 #include "InventoryComponent.h"
+#include "ItemDefinition.h"
 
 DEFINE_LOG_CATEGORY(LogInventory);
 
@@ -30,19 +31,19 @@ void UInventoryComponent::BeginPlay()
 }
 
 
-bool UInventoryComponent::AddItem(FName ItemId, int32 ObjectSize) 
+bool UInventoryComponent::AddItem(UItemDefinition* ItemDefinition) 
 {
-	if (ItemId.IsNone() || ObjectSize <= 0 || ObjectSize > MaxSlots) {
+
+	if (!IsValid(ItemDefinition) || ItemDefinition->ItemId.IsNone() || ItemDefinition->ObjectSize <= 0 || ItemDefinition->ObjectSize > MaxSlots) {
 		return false;
 	}
 
-	if (GetUsedSlots() > MaxSlots) {
+	if (GetUsedSlots() + ItemDefinition->ObjectSize > MaxSlots) {
 		return false;
 	}
 	
 	FInventorySlot NewSlot;
-	NewSlot.ItemId = ItemId;
-	NewSlot.ObjectSize = ObjectSize;
+	NewSlot.ItemData = ItemDefinition;
 
 	InventorySlots.Add(NewSlot);
 	return true;
@@ -61,9 +62,12 @@ bool UInventoryComponent::RemoveItem(int32 ItemIndex) {
 
 int32 UInventoryComponent::GetUsedSlots() const {
 
-	int UsedSlots = 0;
+	int32 UsedSlots = 0;
 	for (int i = 0; i < InventorySlots.Num(); i++) {
-		UsedSlots += InventorySlots[i].ObjectSize;
+		if (!IsValid(InventorySlots[i].ItemData) || InventorySlots[i].ItemData->ObjectSize <= 0) {
+			continue;
+		}
+		UsedSlots += InventorySlots[i].ItemData->ObjectSize;
 	}
 
 	return UsedSlots;
@@ -91,14 +95,14 @@ TArray<FInventorySlot> UInventoryComponent::GetInventoryContents() const {
 	return InventorySlots;
 }
 
-bool UInventoryComponent::HasItem(FName ItemId) const {
+bool UInventoryComponent::HasItem(UItemDefinition* ItemDefinition) const {
 
-	if (ItemId.IsNone()) {
+	if (!IsValid(ItemDefinition) ||  ItemDefinition->ItemId.IsNone()) {
 		return false;
 	}
 
 	for (int i = 0; i < InventorySlots.Num(); i++) {
-		if (ItemId == InventorySlots[i].ItemId) {
+		if (IsValid(InventorySlots[i].ItemData) && ItemDefinition->ItemId == InventorySlots[i].ItemData->ItemId) {
 			return true;
 		}
 	}

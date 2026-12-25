@@ -9,16 +9,15 @@
 DECLARE_LOG_CATEGORY_EXTERN(LogInventory, Log, All);
 
 
+class UItemDefinition;
+
 USTRUCT(BlueprintType)
 struct FInventorySlot
 {
 	GENERATED_BODY()
 
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	FName ItemId = NAME_None;
-
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	int32 ObjectSize = 0;
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
+	TObjectPtr<UItemDefinition> ItemData = nullptr;
 
 };
 
@@ -32,12 +31,12 @@ class DRAINRATS_API UInventoryComponent : public UActorComponent
 public:
 
 	UFUNCTION(BlueprintCallable)
-	bool AddItem(FName ItemId, int32 ObjectSize);
+	bool AddItem(UItemDefinition* ItemDefinition);
 
 public: UFUNCTION(BlueprintCallable)
 	  bool RemoveItem(int32 ItemIndex);
 
-public: UFUNCTION(blueprintPure)
+public: UFUNCTION(BlueprintPure)
 	  int32 GetUsedSlots() const;
 
 public: UFUNCTION(BlueprintPure)
@@ -50,7 +49,7 @@ public: UFUNCTION(BlueprintPure)
 	  TArray<FInventorySlot> GetInventoryContents() const;
 
 public: UFUNCTION(BlueprintPure)
-	  bool HasItem(FName ItemId) const;
+	  bool HasItem(UItemDefinition* ItemDefinition) const;
 
 public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
