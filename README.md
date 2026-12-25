@@ -15,6 +15,7 @@ The component is designed to manage inventory slots, track item sizes and enforc
 - **Item size:** Each inventory slot stores the size occupied by its item.
 - **Capacity limit:** Supports a configurable maximum inventory capacity, set to 10 by default.
 - **AddItem function:** Allows items to be added while checking inventory capacity.
+-  **Item definitions:** Uses a custom `UItemDefinition` class to create reusable item data assets in Unreal Engine. Inventory slots now reference an item definition instead of storing individual item properties directly.
 
 ### Current Implementations
 
@@ -56,6 +57,12 @@ The `HasItem` function currently:
 2. Searches the inventory for an item with a matching ID.
 3. Returns true if the item is found, otherwise returns false.
 
+The `ItemDefinition` system currently:
+
+1. Provides a custom item definition class that can be used to create data assets in Unreal Engine.
+2. Allows item properties, such as the item ID and size, to be defined in individual data assets.
+3. Provides a reusable way to store and manage item information separately from the inventory component.
+
 Items are stored as separate entries.
 
 ## Technical Details
@@ -65,18 +72,19 @@ Items are stored as separate entries.
 | Engine | Unreal Engine 5.6 |
 | Language | C++ |
 | Inventory storage | `TArray<FInventorySlot>` |
-| Item identifier | `FName` |
-| Item size | `int32` |
+| Item identifier | `UItemDefinition` |
+| Item size | `UItemDefinition` |
 | Default capacity | 10 |
 
 ## Project Structure
 
 - `InventoryComponent.h` – Inventory component declaration and `FInventorySlot` structure.
 - `InventoryComponent.cpp` – Inventory component implementation and item management logic.
+- `ItemDefinition.h` – Item definition class declaration.
+- `ItemDefinition.cpp` – Item definition class implementation.
 
 ## Planned Features
 
-- Introduce item definitions and data assets.
 - Implement item pickups.
 - Add inventory UI.
 - Explore crafting and multiplayer functionality.
