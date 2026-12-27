@@ -8,6 +8,7 @@
 
 class UItemDefinition;
 class UStaticMeshComponent;
+class UInventoryComponent;
 
 UCLASS()
 class DRAINRATS_API AItemPickup : public AActor
@@ -31,5 +32,9 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Pickup")
 	TObjectPtr<UStaticMeshComponent> MeshComponent;
+
+public: 
+	UFUNCTION(BlueprintCallable)
+	bool TryPickup(UInventoryComponent* TargetInventory);
 
 };

@@ -4,6 +4,7 @@
 #include "ItemPickup.h"
 #include "Components/StaticMeshComponent.h"
 #include "ItemDefinition.h"
+#include "InventoryComponent.h"
 
 // Sets default values
 AItemPickup::AItemPickup()
@@ -32,6 +33,21 @@ void AItemPickup::OnConstruction(const FTransform& Transform) {
 	}
 	else {
 		MeshComponent->SetStaticMesh(nullptr);
+	}
+
+}
+
+bool AItemPickup::TryPickup(UInventoryComponent* TargetInventory) {
+
+	if (!IsValid(TargetInventory) || !IsValid(ItemDefinition)) {
+		return false;
+	}
+	else if (TargetInventory->AddItem(ItemDefinition)) {
+		Destroy();
+		return true;
+	}
+	else {
+		return false;
 	}
 
 }
