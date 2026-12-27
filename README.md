@@ -63,6 +63,11 @@ The `ItemDefinition` system currently:
 2. Allows item properties, such as the item ID and size, to be defined in individual data assets.
 3. Provides a reusable way to store and manage item information separately from the inventory component.
 
+The `ItemPickup` actor currently:
+
+1. Allows an item to be placed in the game world and assigned an ItemDefinition data asset through the Unreal Engine editor.
+2. Uses the assigned item definition to determine which item is available for the player to pick up.
+
 Items are stored as separate entries.
 
 ## Technical Details
@@ -82,10 +87,12 @@ Items are stored as separate entries.
 - `InventoryComponent.cpp` – Inventory component implementation and item management logic.
 - `ItemDefinition.h` – Item definition class declaration.
 - `ItemDefinition.cpp` – Item definition class implementation.
+- `ItemPichup.h` – Item Pickup actor class declaration.
+- `ItemPickup.cpp` – Item Pickup actor class implementation.
 
 ## Planned Features
 
-- Implement item pickups.
+- Player Interaction and Item Collection.
 - Add inventory UI.
 - Explore crafting and multiplayer functionality.
 
